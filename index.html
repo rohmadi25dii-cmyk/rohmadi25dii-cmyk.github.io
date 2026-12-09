@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAYYLINE - Service Sofa & Springbed</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#f5f5f5;color:#333}
+.header{background:#0f2a3d;color:#fff;padding:20px;text-align:center}
+.header h1{margin:0;font-size:32px;letter-spacing:2px}
+.header p{margin:5px 0 0;color:#FFD700}
+.hero{background:#fff;padding:20px;text-align:center}
+.hero h2{margin:0;font-size:22px}
+.hero p{color:#666}
+.btn-wa{display:block;background:#25D366;color:#fff;padding:16px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:18px;margin:15px;text-align:center}
+.card{background:#fff;padding:15px;border-radius:15px;margin:15px}
+.card h3{margin:0 0 10px}
+#galeriOtomatis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.item{background:#f8f8f8;border-radius:12px;overflow:hidden;padding-bottom:10px}
+.item img{width:100%;height:180px;object-fit:cover;display:block;cursor:pointer}
+.item b{display:block;padding:8px 8px 2px;font-size:14px}
+.item span{display:block;padding:0 8px 8px;color:#666;font-size:12px}
+.btn-item{display:block;margin:0 8px;background:#25D366;color:#fff;text-align:center;padding:10px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:13px}
+.footer{background:#0f2a3d;color:#fff;padding:20px;text-align:center;font-size:13px}
+</style>
+</head>
+<body>
+<div class="header"><h1>BAYYLINE</h1><p>⭐ Service Sofa & Springbed - Free Jemput Antar ⭐</p></div>
+<div class="hero"><h2>Sofa Rusak Jadi Baru Lagi!</h2><p>Ganti Kain, Ganti Busa, Ganti Per, Cat Kayu<br>Garansi Pengerjaan - Harga Jujur</p><a class="btn-wa" href="https://wa.me/6283172382256?text=Halo%20BAYYLINE%2C%20saya%20mau%20tanya%20service%20sofa">💬 CHAT WA SEKARANG - KONSULTASI GRATIS</a></div>
+
+<div class="card"><h3>🔨 Galeri Hasil Pengerjaan</h3><p style="color:#666;font-size:14px;margin:0">Klik foto buat liat gede. Klik tombol WA di bawah foto buat tanya harga model itu.</p><p id="loadingGaleri">⏳ Lagi ngambil 31 foto...</p><div id="galeriOtomatis"></div></div>
+
+<div class="card"><h3>⭐ Kenapa Pilih BAYYLINE?</h3><p>✅ Free Jemput & Antar Jabodetabek<br>✅ Bisa Dikerjakan di Rumah / di Workshop<br>✅ Bahan Bisa Pilih Sendiri<br>✅ Garansi Jahitan & Busa<br>✅ Pembayaran Setelah Jadi</p><a class="btn-wa" href="https://wa.me/6283172382256?text=Halo%20BAYYLINE%2C%20saya%20mau%20kirim%20foto%20sofa%20saya%20buat%20cek%20harga">📸 KIRIM FOTO SOFA KAMU - CEK HARGA</a></div>
+<div class="footer">BAYYLINE - Service Sofa & Springbed<br>Melayani Jakarta, Tangerang, Bekasi, Depok, Bogor<br>WA: 0831-7238-2256<br>© 2026 BAYYLINE</div>
+
+<script>
+async function loadGaleri(){
+  try{
+    let res = await fetch('https://api.github.com/repos/rohmadi25dii-cmyk/BAYYLINE/contents/');
+    let files = await res.json();
+    let g = document.getElementById('galeriOtomatis');
+    document.getElementById('loadingGaleri').style.display='none';
+    let foto = files.filter(f=>{let n=f.name.toLowerCase();return n.endsWith('.jpg')||n.endsWith('.jpeg')||n.endsWith('.png')||n.endsWith('.webp')});
+    foto.forEach((f, i)=>{
+      let nomor = i+1;
+      let div = document.createElement('div');
+      div.className = 'item';
+      let img = document.createElement('img');
+      img.src = f.download_url;
+      img.loading = 'lazy';
+      img.onclick = ()=>window.open(f.download_url,'_blank');
+      img.onerror = ()=>div.style.display='none';
+      let b = document.createElement('b');
+      b.textContent = 'Hasil Pengerjaan No. ' + nomor;
+      let span = document.createElement('span');
+      span.textContent = 'Model No. ' + nomor + ' - BAYYLINE';
+      // Tombol WA per foto, langsung kirim nomor + link foto ke WA kamu
+      let pesan = 'Halo BAYYLINE, saya mau tanya harga untuk Hasil Pengerjaan No. ' + nomor + '. Ini foto modelnya: ' + f.download_url;
+      let a = document.createElement('a');
+      a.className = 'btn-item';
+      a.href = 'https://wa.me/6283172382256?text=' + encodeURIComponent(pesan);
+      a.target = '_blank';
+      a.textContent = '💬 Tanya Harga Model Ini';
+      div.appendChild(img);
+      div.appendChild(b);
+      div.appendChild(span);
+      div.appendChild(a);
+      g.appendChild(div);
+    });
+  }catch(e){ document.getElementById('loadingGaleri').textContent='Gagal ngambil foto, coba refresh'; }
+}
+loadGaleri();
+</script>
+</body></html>
